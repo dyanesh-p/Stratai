@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strat AI Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i class="fa-solid fa-robot"></i>
+                <div class="logo-text">
+                    <span>Strat AI</span>
+                    <span class="subtitle">ceo</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-item active" id="navEmailFormatter">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Email Formatter</span>
+                </a>
+                <a href="#" class="nav-item" id="navMailTesting">
+                    <i class="fa-solid fa-vial"></i>
+                    <span>Mail Testing</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <span class="name">User</span>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header glass">
+                <h1>Email Format Tester</h1>
+                <div class="actions">
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                </div>
+            </header>
+
+            <div class="content-grid">
+                <!-- Input Section -->
+                <section class="card input-card glass">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-pen-to-square"></i> Input</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="instructions">Instructions / Prompt</label>
+                        <input type="text" id="instructions" placeholder="e.g., Make it professional and concise..."
+                            value="Fix grammar and make it professional">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailBody">Email Content</label>
+                        <textarea id="emailBody" placeholder="Paste your rough email draft here..."></textarea>
+                    </div>
+                    <div class="card-actions">
+                        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                        <button id="processBtn" class="btn btn-primary">
+                            <span>Process with AI</span>
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Output Section -->
+                <section class="card output-card glass">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-file-circle-check"></i> Result</h2>
+                        <div class="status-badge hidden" id="statusBadge">
+                            <span class="dot"></span>
+                            <span id="statusText">Ready</span>
+                        </div>
+                    </div>
+                    <div class="output-container" id="outputContainer">
+                        <div class="placeholder-state">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <p>AI output will appear here</p>
+                        </div>
+                        <div class="loader hidden" id="loader">
+                            <div class="spinner"></div>
+                            <p>Agent is thinking...</p>
+                        </div>
+                        <textarea id="resultOutput" class="hidden" readonly></textarea>
+                    </div>
+                    <div class="card-actions">
+                        <button id="copyBtn" class="btn btn-secondary" disabled>
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mail Testing Modal -->
+    <div id="mailTestingModal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-vial"></i> Mail Testing</h2>
+                <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="mailTestingForm">
+                    <div class="form-group">
+                        <label for="leadId">Lead ID <span class="required">*</span></label>
+                        <input type="text" id="leadId" placeholder="e.g. 8714" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="flowName">Flow Name <span class="required">*</span></label>
+                        <input type="text" id="flowName" placeholder="e.g. With Linkedin Outreach" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stepNumber">Step Number <span class="required">*</span></label>
+                        <input type="number" id="stepNumber" placeholder="e.g. 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prompt">Prompt</label>
+                        <textarea id="prompt" placeholder="You are world class Mail Drafter..."
+                            rows="4">You are world class Mail Drafter Get this content make it simple and beautiful. Make sure the line breaks are proper and all placeholders are replaced properly. The Hyperlinked words should be planned well and beautifully placed.  Let the overall output be wel spaced. Output only the content nothing else. The output should be ready to be sent through mail. only use line breaks Output a very neatly HTML formatted Output.</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary full-width">
+                            <span>Run Test</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
